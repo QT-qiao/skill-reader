@@ -1,0 +1,56 @@
+{
+  "skill_name": "skill-reader",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "帮我把 .claude/skills/skill-creator 这个 skill 反推成提示词，完整还原所有文件和目录，每个脚本都要有对应的反推提示词包含输入输出功能描述和工作流程",
+      "expected_output": "生成 skill-creator-prompt.md 主提示词 + 所有配套文件原样副本 + 每个文件对应的 -prompt.md + manifest.md，涵盖 agents/、scripts/、references/、assets/、eval-viewer/ 及根级文件",
+      "files": [],
+      "expectations": [
+        "主提示词文件 skill-creator-prompt.md 存在",
+        "主提示词使用中文",
+        "主提示词覆盖全部7个章节：基本信息、目标用户、核心功能、规则与约束、工具与依赖、参考示例、特殊考虑",
+        "scripts/ 目录下每个 .py 脚本都有对应的 -prompt.md 反推提示词",
+        "脚本反推提示词包含四要素：输入、输出、功能描述、工作流程",
+        "agents/ 目录下每个 .md 文件都有对应的 -prompt.md",
+        "references/ 目录下每个 .md 文件都有对应的 -prompt.md",
+        "eval-viewer/ 自定义目录被保留（未因预设目录名白名单而遗漏）",
+        "根级文件 LICENSE.txt 被保留并生成 LICENSE-prompt.md",
+        "根级文件 skill创建提示词模板.md 被保留并生成对应 -prompt.md",
+        "manifest.md 存在且文件清单完整",
+        "原 skill-creator 目录未被修改（SKILL.md 和所有配套文件保持原样）"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "分析 .claude/skills/nature-paper2ppt 这个 skill，把它的创建提示词还原出来",
+      "expected_output": "生成 nature-paper2ppt-prompt.md 主提示词 + 所有配套文件原样副本 + 每个文件对应的 -prompt.md + manifest.md",
+      "files": [],
+      "expectations": [
+        "主提示词文件 nature-paper2ppt-prompt.md 存在",
+        "主提示词使用中文",
+        "主提示词覆盖全部7个章节",
+        "所有配套文件被原样复制保留",
+        "每个配套文件都有对应的反推提示词 -prompt.md",
+        "manifest.md 存在",
+        "原 nature-paper2ppt 目录未被修改"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Reverse engineer the skill-creator skill. I want the full recipe — main prompt plus every script and reference file, with reverse prompts for all of them (input/output/function/workflow for scripts, purpose/structure for templates). Output in English.",
+      "expected_output": "Generate skill-creator-prompt.md main prompt + all supporting file copies + corresponding -prompt.md for every file + manifest.md, all in English",
+      "files": [],
+      "expectations": [
+        "Main prompt file skill-creator-prompt.md exists",
+        "Main prompt is written in English",
+        "Main prompt covers all 7 chapters (Basic Information, Target Users, Core Features, Rules & Constraints, Tools & Dependencies, Reference Examples, Special Considerations)",
+        "Each .py script has a corresponding -prompt.md with input/output/function description/workflow",
+        "HTML templates have -prompt.md with purpose/structure/key elements",
+        "manifest.md exists with complete file inventory",
+        "Output language consistently English throughout all generated prompts",
+        "Original skill-creator directory was NOT modified"
+      ]
+    }
+  ]
+}
